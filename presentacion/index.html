@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uso responsable y ético de IA — Presentación ADSO 2026</title>
+  <!--
+    INSTRUCCIONES PARA EL INSTRUCTOR:
+    1. Abrir este archivo en el navegador (funciona offline).
+    2. Usar flechas del teclado o botones para navegar.
+    3. Para reemplazar [LOGO] por una imagen:
+       - Colocar tu imagen (ej: logo.png) en esta misma carpeta.
+       - Buscar el div class="logo-placeholder" en la diapositiva 1.
+       - Reemplazar el texto [LOGO] por:  <img src="logo.png" alt="Logo institucional" style="max-height:80px;">
+    4. Botones de impresión permiten exportar a PDF desde el navegador.
+  -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Región aria-live para notificaciones accesibles -->
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============ CONTENEDOR DE DIAPOSITIVAS ============ -->
+  <main class="deck" id="deck">
+
+    <!-- ======== DIAPOSITIVA 1: PORTADA ======== -->
+    <section class="slide active" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 1 de 15: Portada">
+      <div class="slide-inner slide-cover">
+        <div class="logo-placeholder"><img src="Sena_logo_vectorial_colombia.svg" alt="Logo institucional"></div>
+        <h2>Uso responsable y ético de IA en evidencias</h2>
+        <p class="cover-edition">ADSO 2026</p>
+        <p class="cover-subtitle">IA como tutor y andamiaje &mdash; no como máquina de entregar</p>
+        <div class="cover-meta">
+          <p>Miércoles 25 de febrero de 2026</p>
+          <p>Instructor: <strong>Christian Barajas</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 2: OBJETIVOS ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 2 de 15: Objetivos">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Objetivos de esta sesión</h2>
+        <ul class="bullets">
+          <li>Conocer los marcos internacionales de referencia (UNESCO, OCDE, NIST) sobre IA responsable en educación.</li>
+          <li>Identificar los riesgos principales: alucinaciones, privacidad e integridad académica.</li>
+          <li>Entender la autorregulación del aprendizaje (SRL) y el andamiaje como estrategia pedagógica con IA.</li>
+          <li>Aprender a usar prompts que guían sin delegar la evidencia.</li>
+          <li>Conocer la política del curso y el kit práctico (declaración, checklist, prompts).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 3: IDEA CENTRAL ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 3 de 15: Idea central">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Idea central</h2>
+        <blockquote class="big-quote">La evidencia evalúa <strong>tu</strong> competencia. La IA puede ayudarte a aprender y planear, pero <strong>tú</strong> haces el trabajo y respondes por lo entregado.</blockquote>
+        <h3>Semáforo de uso</h3>
+        <div class="traffic-light">
+          <div class="tl-item tl-green">
+            <span class="tl-dot green" aria-hidden="true"></span>
+            <div>
+              <strong>Verde:</strong> planear, pedir aclaraciones, checklist de rúbrica, retroalimentación sobre borradores.
+            </div>
+          </div>
+          <div class="tl-item tl-yellow">
+            <span class="tl-dot yellow" aria-hidden="true"></span>
+            <div>
+              <strong>Amarillo:</strong> reescritura y estilo (si se declara y se entiende cada cambio).
+            </div>
+          </div>
+          <div class="tl-item tl-red">
+            <span class="tl-dot red" aria-hidden="true"></span>
+            <div>
+              <strong>Rojo:</strong> pedir la evidencia final para copiar/pegar; inventar fuentes.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 4: MARCO UNESCO ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 4 de 15: Marco UNESCO">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Marco UNESCO: enfoque humanista en educación</h2>
+        <ul class="bullets">
+          <li>UNESCO advierte que la adopción rápida de GenAI supera la regulación y puede dejar desprotegida la privacidad.</li>
+          <li>Recomienda un enfoque centrado en la persona (agencia humana), con validación ética y pedagógica.</li>
+          <li>Señala necesidad de estándares de protección de datos/privacidad y formación docente.</li>
+          <li>Nota: UNESCO menciona un límite de edad de 13 años para uso independiente como referencia de prudencia (en nuestro contexto, para debatir madurez digital y supervisión).</li>
+        </ul>
+        <p class="slide-source">Fuente: UNESCO (Guía sobre IA generativa en educación, 2023).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 5: MARCO OCDE ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 5 de 15: Marco OCDE">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Marco OCDE: IA confiable (Principios OCDE)</h2>
+        <ol class="bullets bullets-numbered">
+          <li>Crecimiento inclusivo, desarrollo sostenible y bienestar.</li>
+          <li>Derechos humanos y valores democráticos (incluye equidad y privacidad).</li>
+          <li>Transparencia y explicabilidad.</li>
+          <li>Robustez, seguridad y protección.</li>
+          <li>Responsabilidad (<em>accountability</em>).</li>
+        </ol>
+        <div class="callout-slide callout-info-slide">
+          Actualización 2024: refuerza el foco en seguridad, privacidad, propiedad intelectual e integridad de la información.
+        </div>
+        <p class="slide-source">Fuente: OCDE (Principios de IA, 2019; actualización 2024).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 6: MARCO NIST ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 6 de 15: Marco NIST">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Marco NIST: gestionar riesgos (AI RMF + perfil GenAI)</h2>
+        <ul class="bullets">
+          <li>AI RMF organiza la gestión de riesgos con 4 funciones: <strong>GOVERN</strong> (gobernar), <strong>MAP</strong> (mapear), <strong>MEASURE</strong> (medir), <strong>MANAGE</strong> (gestionar).</li>
+          <li>El perfil de GenAI (NIST AI 600-1) identifica riesgos "nuevos o exacerbados" por GenAI y propone acciones.</li>
+          <li>Riesgos relevantes en educación: confabulación/alucinaciones (información falsa), privacidad de datos, recomendaciones peligrosas e integridad/procedencia del contenido.</li>
+          <li>La gestión es continua: antes, durante y después del uso (no es un checklist único).</li>
+        </ul>
+        <p class="slide-source">Fuente: NIST (AI RMF 1.0; Perfil GenAI NIST AI 600-1).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 7: ALUCINACIONES ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 7 de 15: Riesgo - alucinaciones">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Riesgo: alucinaciones (errores plausibles)</h2>
+        <ul class="bullets">
+          <li><strong>Alucinación</strong> = afirmación convincente pero falsa.</li>
+          <li>Ocurre porque los modelos pueden "adivinar" cuando no están seguros.</li>
+          <li>Regla: sin fuentes = sin confianza.</li>
+        </ul>
+        <h3>Técnica: Pausa &ndash; Verifica &ndash; Decide</h3>
+        <div class="steps-mini">
+          <div class="step-mini">
+            <span class="step-num">1</span>
+            <div><strong>Pausa:</strong> identifica qué parte es hecho vs. opinión/plan.</div>
+          </div>
+          <div class="step-mini">
+            <span class="step-num">2</span>
+            <div><strong>Verifica:</strong> busca respaldo en guía/rúbrica/material o en 2 fuentes confiables externas.</div>
+          </div>
+          <div class="step-mini">
+            <span class="step-num">3</span>
+            <div><strong>Decide:</strong> ajusta tu trabajo y deja evidencia de verificación.</div>
+          </div>
+        </div>
+        <p class="slide-source">Fuente: OpenAI (Why language models hallucinate, 2025).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 8: PRIVACIDAD ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 8 de 15: Riesgo - privacidad">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Riesgo: privacidad y datos</h2>
+        <ul class="bullets">
+          <li>No compartas contraseñas, tokens, números de documento, datos de terceros, historias clínicas ni información sensible.</li>
+          <li>Si subes PDFs: revisa si contienen datos personales; anonimiza si es necesario.</li>
+          <li>Comparte "lo mínimo necesario" para recibir ayuda.</li>
+          <li>Prefiere pegar fragmentos relevantes (no todo) cuando puedas.</li>
+        </ul>
+        <blockquote class="highlight-box">Si no lo pondrías en un foro público, no lo pongas en un chatbot.</blockquote>
+        <p class="slide-source">Fuentes: UNESCO (2023) + OCDE (2024) sobre privacidad y salvaguardas.</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 9: INTEGRIDAD ACADÉMICA ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 9 de 15: Integridad académica">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Integridad académica: aprender y poder sustentar</h2>
+        <ul class="bullets">
+          <li>La evidencia debe reflejar <strong>tu proceso</strong> y <strong>tu comprensión</strong>.</li>
+          <li>Lo que entregas, debes poder explicarlo (sustentación corta si aplica).</li>
+          <li>Declara el uso de IA (herramienta + para qué la usaste).</li>
+          <li>La IA NO es autora responsable: tú respondes por el contenido.</li>
+        </ul>
+        <div class="golden-rule">
+          <strong>Regla de oro:</strong> IA apoya el proceso; el aprendiz produce y valida el resultado.
+        </div>
+        <p class="slide-source">Enfoque alineado con marcos de IA confiable (UNESCO/OCDE/NIST).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 10: SRL Y ANDAMIAJE ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 10 de 15: SRL y andamiaje">
+      <div class="slide-inner">
+        <h2 tabindex="-1">IA como tutor: autorregulación (SRL) + andamiaje</h2>
+        <ul class="bullets">
+          <li><strong>SRL</strong> = fijar metas, ejecutar un plan, monitorear y evaluar/reflexionar.</li>
+          <li>Fases (Zimmerman): previsión &rarr; desempeño &rarr; autorreflexión.</li>
+          <li><strong>Andamiaje</strong> = apoyo temporal para lograr tareas "más allá del esfuerzo no asistido", que se retira gradualmente.</li>
+          <li>En evidencias se traduce en: checklist + cronograma + retroalimentación + verificación.</li>
+        </ul>
+        <p class="slide-source">Fuentes: investigación SRL (2024) + definición clásica de andamiaje (Wood et al., 1976).</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 11: EJEMPLO MAL USO ======== -->
+    <section class="slide slide-dense" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 11 de 15: Ejemplo - mal uso">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Ejemplo 1 &mdash; Lo que NO se debe hacer</h2>
+        <ul class="bullets bullets-bad">
+          <li>Copiar el enunciado y pedir "hazme la evidencia completa".</li>
+          <li>Copiar/pegar el resultado a Word/PDF como entrega.</li>
+          <li>No leer la rúbrica ni verificar fuentes.</li>
+        </ul>
+        <div class="code-block-wrapper">
+          <div class="code-label code-label-bad">PROMPT MALO (NO USAR)</div>
+          <pre class="code-block code-bad"><code>ACTÚA COMO ESTUDIANTE Y HAZME LA EVIDENCIA COMPLETA.
+Te pego el enunciado y quiero que me entregues el documento final listo para copiar y pegar.
+NO me hagas preguntas.
+NO me des opciones.
+Solo entrégame la evidencia terminada con portada, desarrollo y conclusiones.</code></pre>
+          <button class="btn-copy" type="button" aria-label="Copiar prompt malo">Copiar</button>
+        </div>
+        <h3>Por qué está mal:</h3>
+        <ul class="bullets bullets-bad">
+          <li>Sustituye el aprendizaje (no evidencia competencia).</li>
+          <li>Aumenta riesgo de errores/alucinaciones y desalineación con la rúbrica.</li>
+          <li>Rompe integridad (autoría y responsabilidad).</li>
+        </ul>
+        <p class="slide-source">Esta diapositiva existe para reconocer el error común y corregirlo.</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 12: EJEMPLO BUEN USO ======== -->
+    <section class="slide slide-dense" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 12 de 15: Ejemplo - buen uso">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Ejemplo 2 &mdash; IA como tutor (sí recomendado)</h2>
+        <h3>Flujo en 5 pasos</h3>
+        <ol class="bullets bullets-numbered compact-list">
+          <li>Comprender requisitos (guía + rúbrica)</li>
+          <li>Planear el trabajo (cronograma realista)</li>
+          <li>Ejecutar por entregables parciales</li>
+          <li>Verificar (fuentes + rúbrica + coherencia)</li>
+          <li>Declarar el uso de IA (transparencia)</li>
+        </ol>
+        <div class="code-block-wrapper">
+          <div class="code-label code-label-good">PROMPT TUTOR UNIVERSAL (sí usar)</div>
+          <pre class="code-block code-good"><code>Rol: actúa como mi tutor y coach de aprendizaje para desarrollar mi evidencia. Tu objetivo es ayudarme a aprender, planear y verificar; NO escribir la evidencia final por mí.
+
+Contexto: Soy aprendiz ADSO (2026). Debo entregar la evidencia: [NOMBRE/CÓDIGO].
+Te comparto estos documentos (PDF o texto): (1) guía de aprendizaje, (2) cronograma, (3) instrumento de evaluación/rúbrica, (4) material de formación.
+
+Antes de proponer un plan: hazme hasta 8 preguntas de aclaración (requisitos, formato, alcance, dudas, recursos, mi avance real).
+
+Luego entrega:
+A) Un checklist de criterios de evaluación en lenguaje claro (que pueda autoevaluar).
+B) Un plan de trabajo por sesiones usando MIS horarios disponibles: [DÍAS/HORAS] y mi fecha límite: [FECHA].
+C) Para cada sesión: objetivo, entregable parcial, y cómo comprobar si voy bien.
+
+Reglas de seguridad y calidad:
+- No inventes fuentes. Si no estás seguro, dilo y pide el fragmento del documento.
+- Si algo depende de los PDFs, indica de qué documento/sección proviene (y página si existe).
+- No redactes el texto final de la evidencia. Solo estructura, preguntas guía, ejemplos mínimos y retroalimentación.</code></pre>
+          <button class="btn-copy" type="button" aria-label="Copiar prompt tutor universal">Copiar</button>
+        </div>
+        <p class="big-takeaway">Tú haces la evidencia. La IA te acompaña.</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 13: POLÍTICA DEL CURSO ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 13 de 15: Política del curso">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Política del curso (plantilla) &mdash; Uso de IA en evidencias</h2>
+        <div class="policy-columns">
+          <div class="policy-col policy-green">
+            <h3>PERMITIDO</h3>
+            <ul>
+              <li>Planear y organizar el trabajo.</li>
+              <li>Generar checklist de la rúbrica.</li>
+              <li>Pedir explicaciones de conceptos.</li>
+              <li>Solicitar retroalimentación sobre borradores y revisión contra rúbrica.</li>
+            </ul>
+          </div>
+          <div class="policy-col policy-red">
+            <h3>NO PERMITIDO</h3>
+            <ul>
+              <li>Pedir la entrega final completa.</li>
+              <li>Copiar/pegar sin comprensión.</li>
+              <li>Inventar fuentes o referencias.</li>
+              <li>Entregar código/texto que no puedes explicar.</li>
+            </ul>
+          </div>
+          <div class="policy-col policy-blue">
+            <h3>OBLIGATORIO</h3>
+            <ul>
+              <li>Verificar toda información contra fuentes confiables.</li>
+              <li>Incluir declaración de uso de IA.</li>
+              <li>Poder sustentar lo entregado.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="slide-source">Nota: el instructor puede ajustar esta política por evidencia.</p>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 14: KIT PRÁCTICO ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 14 de 15: Kit práctico">
+      <div class="slide-inner slide-kit">
+        <h2 tabindex="-1">Kit práctico (copiar y usar)</h2>
+
+        <!-- Acordeón A: Declaración -->
+        <div class="accordion">
+          <button class="accordion-trigger" aria-expanded="false" type="button">
+            <span class="accordion-icon" aria-hidden="true"></span>
+            A) Declaración de uso de IA (plantilla)
+          </button>
+          <div class="accordion-panel" hidden>
+            <div class="code-block-wrapper">
+              <pre class="code-block code-neutral"><code>En esta evidencia utilicé IA (herramienta: ___) para: (a) entender criterios de evaluación, (b) planear mi cronograma, (c) resolver dudas. No utilicé IA para redactar íntegramente el producto final. Verifiqué la información con la guía/rúbrica/material de formación.</code></pre>
+              <button class="btn-copy" type="button" aria-label="Copiar declaración de uso de IA">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acordeón B: Checklist -->
+        <div class="accordion">
+          <button class="accordion-trigger" aria-expanded="false" type="button">
+            <span class="accordion-icon" aria-hidden="true"></span>
+            B) Checklist anti-alucinación (marcar)
+          </button>
+          <div class="accordion-panel" hidden>
+            <ul class="mini-checklist">
+              <li><label><input type="checkbox"> Revisé alineación 1:1 con la rúbrica.</label></li>
+              <li><label><input type="checkbox"> Señalé qué partes vienen de los documentos y cuáles son interpretación mía.</label></li>
+              <li><label><input type="checkbox"> Verifiqué afirmaciones técnicas con 2 fuentes confiables (si son externas).</label></li>
+              <li><label><input type="checkbox"> Detecté y corregí posibles inventos/fechas/datos sin fuente.</label></li>
+              <li><label><input type="checkbox"> Puedo explicar con mis palabras cada sección.</label></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Acordeón C: Prompt extraer criterios -->
+        <div class="accordion">
+          <button class="accordion-trigger" aria-expanded="false" type="button">
+            <span class="accordion-icon" aria-hidden="true"></span>
+            C) Prompt: extraer criterios de la rúbrica
+          </button>
+          <div class="accordion-panel" hidden>
+            <div class="code-block-wrapper">
+              <pre class="code-block code-good"><code>Lee la RÚBRICA/INSTRUMENTO que te comparto y extrae:
+1) criterios evaluados, 2) evidencias observables, 3) errores frecuentes, 4) checklist de autoevaluación.
+No inventes criterios. Si falta información, hazme preguntas.
+Señala de qué parte del documento sale cada criterio (sección/página si existe).</code></pre>
+              <button class="btn-copy" type="button" aria-label="Copiar prompt de criterios">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acordeón D: Prompt cronograma -->
+        <div class="accordion">
+          <button class="accordion-trigger" aria-expanded="false" type="button">
+            <span class="accordion-icon" aria-hidden="true"></span>
+            D) Prompt: cronograma con horarios disponibles
+          </button>
+          <div class="accordion-panel" hidden>
+            <div class="code-block-wrapper">
+              <pre class="code-block code-good"><code>Con base en la guía + rúbrica, crea un cronograma de trabajo hasta [FECHA LÍMITE].
+Mis bloques de tiempo disponibles son: [LISTA DE BLOQUES].
+Divide el trabajo en sesiones con: objetivo, entregable parcial, duración sugerida, y criterio de verificación.
+Prioriza primero entender requerimientos y diseñar el entregable; deja una sesión final para autoevaluación con la rúbrica.</code></pre>
+              <button class="btn-copy" type="button" aria-label="Copiar prompt de cronograma">Copiar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Acordeón E: Prompt verificación -->
+        <div class="accordion">
+          <button class="accordion-trigger" aria-expanded="false" type="button">
+            <span class="accordion-icon" aria-hidden="true"></span>
+            E) Prompt: verificación / auditoría
+          </button>
+          <div class="accordion-panel" hidden>
+            <div class="code-block-wrapper">
+              <pre class="code-block code-good"><code>Actúa como auditor de calidad.
+Te compartiré mi borrador/avance. Revisa contra la rúbrica y:
+1) marca incumplimientos, 2) señala afirmaciones sin fuente (posibles alucinaciones),
+3) sugiere preguntas para corregir, 4) propone mejoras sin reescribir todo por mí.
+Si algo requiere fuentes externas, pide que cite 2 fuentes confiables y dime qué buscar.</code></pre>
+              <button class="btn-copy" type="button" aria-label="Copiar prompt de verificación">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== DIAPOSITIVA 15: REFERENCIAS ======== -->
+    <section class="slide" role="group" aria-roledescription="diapositiva" aria-label="Diapositiva 15 de 15: Referencias">
+      <div class="slide-inner">
+        <h2 tabindex="-1">Referencias (para profundizar)</h2>
+        <ul class="ref-list">
+          <li><a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research">UNESCO &mdash; Guidance for generative AI in education and research (2023)</a></li>
+          <li><a href="https://www.unesco.org/en/articles/unesco-governments-must-quickly-regulate-generative-ai-schools">UNESCO &mdash; Governments must quickly regulate Generative AI in schools (2023)</a></li>
+          <li><a href="https://oecd.ai/en/ai-principles">OECD &mdash; AI Principles overview (2019; actualización 2024)</a></li>
+          <li><a href="https://oecd.ai/en/wonk/evolving-with-innovation-the-2024-oecd-ai-principles-update">OECD.AI &mdash; Blog: actualización 2024 de los Principios</a></li>
+          <li><a href="https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html">OECD &mdash; Press release: actualización Principios IA (2024)</a></li>
+          <li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST &mdash; AI Risk Management Framework 1.0 (AI 100-1, 2023)</a></li>
+          <li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">NIST &mdash; Generative AI Profile (AI 600-1, 2024)</a></li>
+          <li><a href="https://openai.com/index/why-language-models-hallucinate/">OpenAI &mdash; Why language models hallucinate (2025)</a></li>
+          <li><a href="https://www.mdpi.com/1999-5903/16/6/218">SRL en chatbots GenAI (2024, MDPI Future Internet)</a></li>
+          <li><a href="https://link.springer.com/rwe/10.1007/978-1-4419-1428-6_1103">Definición de scaffolding (Wood et al., 1976 / referencia)</a></li>
+        </ul>
+        <p class="slide-source">Los enlaces se abren en la misma pestaña. Offline no aplica, pero quedan como referencias para consulta posterior.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ BARRA DE CONTROLES ============ -->
+  <nav class="toolbar" aria-label="Controles de presentación">
+    <div class="toolbar-group">
+      <button id="btn-prev" type="button" aria-label="Diapositiva anterior">&larr; Anterior</button>
+      <span id="slide-counter" aria-live="polite">1 / 15</span>
+      <button id="btn-next" type="button" aria-label="Diapositiva siguiente">Siguiente &rarr;</button>
+    </div>
+    <div class="toolbar-group">
+      <button id="btn-print-one" type="button" aria-label="Imprimir esta diapositiva">Imprimir esta</button>
+      <button id="btn-print-all" type="button" aria-label="Imprimir todas las diapositivas">Imprimir todas</button>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
